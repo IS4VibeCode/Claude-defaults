@@ -4,7 +4,7 @@ dotnet() {
   case "$1" in
     build|test|run|publish|restore)
       # Sandbox-safe options with isolated build directory
-      NUGET_HTTP_CACHE_PATH="${TMPDIR:-/tmp}/nuget-http-cache" NUGET_CERT_REVOCATION_MODE=offline command dotnet "$@" \
+      NUGET_HTTP_CACHE_PATH="${TMPDIR:-/tmp}/nuget-http-cache" NUGET_CERT_REVOCATION_MODE=offline command dotnet "$1" \
         /maxcpucount:1 \
         /p:EnableSourceControlManagerQueries=false \
         /p:ContinuousIntegrationBuild=false \
@@ -13,7 +13,8 @@ dotnet() {
         /p:EmbedUntrackedSources=false \
         /p:UseArtifactsOutput=true \
         /p:RestoreIgnoreFailedSources=true \
-        /p:ArtifactsPath="${TMPDIR:-/tmp}/$PROJECT_TMP_NAME"
+        /p:ArtifactsPath="${TMPDIR:-/tmp}/$PROJECT_TMP_NAME" \
+        "${@:2}"
       ;;
     new)
       NUGET_HTTP_CACHE_PATH="${TMPDIR:-/tmp}/nuget-http-cache" NUGET_CERT_REVOCATION_MODE=offline command dotnet "$@"
